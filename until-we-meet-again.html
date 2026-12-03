@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Until we meet again</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF6F0; --rose:#F7E4E0; --blush:#F4A99A; --sage:#C8D5C7; --ink:#3B2824;
+  --line:#E8D8D3; --ornament:#D9B8B0; --stripe:#F6D3CB; --card:rgba(255,253,250,.75);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* paper grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ornaments: single-colour hand-drawn line art */
+.orn{fill:none;stroke:var(--ornament);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* announcement bar + pinstripe trim */
+.announce{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem clamp(16px,4vw,48px);background:var(--rose);font-size:.85rem;letter-spacing:.05em;text-align:center}
+.announce .group{display:flex;align-items:center;gap:clamp(18px,5vw,80px)}
+.trim{height:10px;background:repeating-linear-gradient(90deg,#FFFDFA 0 2px,var(--stripe) 2px 4px)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(56px,11vh,120px) 20px clamp(56px,9vh,104px)}
+.glow{
+  position:absolute;left:50%;top:-40px;width:min(1100px,130%);height:620px;transform:translateX(-50%);pointer-events:none;filter:blur(50px);
+  background:
+    radial-gradient(42% 48% at 36% 46%,rgba(247,228,224,.95),transparent 72%),
+    radial-gradient(36% 44% at 64% 54%,rgba(244,169,154,.30),transparent 72%);
+}
+.inner{position:relative;z-index:1;max-width:920px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem 1rem;border-radius:999px;background:rgba(200,213,199,.55);border:1px solid var(--sage);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blush)}
+h1{margin:clamp(20px,3vh,32px) 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,7.4vw,6rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.kicker{margin:1rem 0 clamp(30px,5vh,52px);font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.2rem,2.3vw,1.7rem);color:rgba(59,40,36,.8)}
+
+/* frosted counter strip */
+.card{background:var(--card);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 24px 60px -34px rgba(59,40,36,.3)}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);max-width:880px;margin:0 auto;padding:clamp(18px,3vw,32px) 8px;border-radius:28px}
+.seg{position:relative;display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:.7rem .4rem;border-radius:20px;transition:background .3s ease}
+.seg:hover{background:rgba(244,169,154,.13)}
+.seg+.seg::before{content:"";position:absolute;left:0;top:50%;width:3px;height:46px;transform:translateY(-50%);border-radius:2px;background:var(--line)}
+.val{display:flex;align-items:baseline;gap:.3em;font-weight:300;font-size:clamp(2.3rem,6.3vw,4.4rem);line-height:1}
+.num{
+  font-variant-numeric:tabular-nums lining-nums;
+  background:linear-gradient(135deg,#3B2824 0%,#B85E50 65%,#E58C7C 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 16px rgba(244,169,154,.55));
+}
+.of{font-size:.36em;font-weight:400;color:rgba(59,40,36,.7)}
+.lab{font-size:.74rem;letter-spacing:.17em;text-transform:uppercase;color:rgba(59,40,36,.68);text-align:center}
+
+/* progress */
+.progress{display:flex;align-items:center;gap:1rem;max-width:880px;margin:18px auto 0;padding:.95rem 1.5rem;border-radius:999px;font-size:.86rem;color:rgba(59,40,36,.75)}
+.track{flex:1;height:6px;border-radius:99px;background:rgba(200,213,199,.6);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--blush),#E58C7C);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.progress b{min-width:4ch;text-align:right;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* footer */
+.foot{background:var(--rose);text-align:center}
+.foot .row{display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:0 auto;padding:clamp(28px,5vh,44px) 24px 6px}
+.foot p{margin:0;padding:10px 20px 0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.35rem}
+.foot small{display:block;padding:.4rem 20px clamp(28px,5vh,44px);font-size:.82rem;letter-spacing:.08em;color:rgba(59,40,36,.65)}
+
+@media (max-width:640px){
+  .counter{grid-template-columns:repeat(2,1fr);row-gap:8px}
+  .seg:nth-child(odd)::before{display:none}
+  .hide-sm{display:none}
+  .progress{padding:.85rem 1.1rem;gap:.7rem}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2C12.6 8 16 11.4 22 12C16 12.6 12.6 16 12 22C11.4 16 8 12.6 2 12C8 11.4 11.4 8 12 2Z"/></symbol>
+  <symbol id="bow" viewBox="0 0 32 24"><path d="M16 12C10 4 3 4 3 12C3 20 10 20 16 12Z"/><path d="M16 12C22 4 29 4 29 12C29 20 22 20 16 12Z"/><circle cx="16" cy="12" r="2"/><path d="M15 14L11 22M17 14L21 22"/></symbol>
+  <symbol id="sprig" viewBox="0 0 24 32"><path d="M12 30C12 20 12 12 12 3"/><path d="M12 24C7 23 5 19 5 16C9 16 12 19 12 24Z"/><path d="M12 18C17 17 19 13 19 10C15 10 12 13 12 18Z"/><path d="M12 12C8 11 7 8 7 6C10 6 12 8 12 12Z"/></symbol>
+</svg>
+
+<div class="announce">
+  <div class="group">
+    <svg class="orn" width="18" height="18"><use href="#spark"/></svg>
+    <svg class="orn hide-sm" width="28" height="21"><use href="#bow"/></svg>
+  </div>
+  <span>Save the date: Wednesday, 13 January 2027</span>
+  <div class="group">
+    <svg class="orn hide-sm" width="20" height="26"><use href="#sprig"/></svg>
+    <svg class="orn" width="18" height="18"><use href="#spark"/></svg>
+  </div>
+</div>
+<div class="trim"></div>
+
+<header class="hero">
+  <div class="glow"></div>
+  <div class="inner">
+    <span class="pill">Save the date</span>
+    <h1 id="title">Time until we meet again</h1>
+    <p class="kicker" id="kicker">Days left until we meet</p>
+
+    <section class="counter card" aria-label="Countdown">
+      <div class="seg"><div class="val"><span class="num" id="d">--</span><span class="of" id="dOf">/41</span></div><div class="lab">Days</div></div>
+      <div class="seg"><div class="val"><span class="num" id="h">--</span><span class="of">/24</span></div><div class="lab">Hours</div></div>
+      <div class="seg"><div class="val"><span class="num" id="m">--</span><span class="of">/60</span></div><div class="lab">Minutes</div></div>
+      <div class="seg"><div class="val"><span class="num" id="s">--</span><span class="of">/60</span></div><div class="lab">Seconds</div></div>
+    </section>
+
+    <div class="progress card">
+      <span>Waiting so far</span>
+      <div class="track"><i id="fill"></i></div>
+      <b id="pct">0%</b>
+    </div>
+  </div>
+</header>
+
+<footer class="foot">
+  <div class="trim"></div>
+  <div class="row">
+    <svg class="orn" width="18" height="18"><use href="#spark"/></svg>
+    <svg class="orn hide-sm" width="20" height="26"><use href="#sprig"/></svg>
+    <svg class="orn" width="28" height="21"><use href="#bow"/></svg>
+    <svg class="orn hide-sm" width="18" height="18"><use href="#spark"/></svg>
+    <svg class="orn" width="20" height="26"><use href="#sprig"/></svg>
+    <svg class="orn hide-sm" width="28" height="21"><use href="#bow"/></svg>
+    <svg class="orn" width="18" height="18"><use href="#spark"/></svg>
+  </div>
+  <p>Until then, one day at a time.</p>
+  <small>Wednesday, 13 January 2027</small>
+</footer>
+
+<script>
+(function () {
+  // ---- Change these two dates to re-use the page ----
+  // new Date(year, monthIndex, day) where monthIndex 0 = January, 11 = December
+  var START  = new Date(2026, 11, 3);  // the day the countdown began
+  var TARGET = new Date(2027, 0, 13);  // the day we meet (midnight, viewer's local time)
+  // ----------------------------------------------------
+
+  var DAY = 86400000;
+  var total = Math.round((TARGET - START) / DAY);
+  var $ = function (id) { return document.getElementById(id); };
+  var el = { d: $('d'), h: $('h'), m: $('m'), s: $('s'), pct: $('pct'), fill: $('fill'), title: $('title'), kicker: $('kicker') };
+  var shown = {};
+  function put(k, v) { if (shown[k] !== v) { shown[k] = v; el[k].textContent = v; } }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  $('dOf').textContent = '/' + total;
+
+  function paintProgress(now) {
+    var p = Math.min(1, Math.max(0, (now - START) / (TARGET - START))) * 100;
+    el.fill.style.width = p.toFixed(2) + '%';
+    put('pct', p.toFixed(1) + '%');
+  }
+
+  function finish(now) {
+    put('d', '00'); put('h', '00'); put('m', '00'); put('s', '00');
+    put('title', 'Today, we meet again');
+    put('kicker', 'The wait is over');
+    paintProgress(TARGET);
+    document.title = 'Today, we meet again';
+  }
+
+  function tick() {
+    var now = new Date(), ms = TARGET - now;
+    if (ms <= 0) { finish(now); return; }
+    var t = Math.floor(ms / 1000);
+    put('d', pad(Math.floor(t / 86400)));
+    put('h', pad(Math.floor(t % 86400 / 3600)));
+    put('m', pad(Math.floor(t % 3600 / 60)));
+    put('s', pad(t % 60));
+    paintProgress(now);
+    document.title = Math.floor(t / 86400) + ' days until we meet again';
+    setTimeout(tick, 1000 - now.getMilliseconds() + 10);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
